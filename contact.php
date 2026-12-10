@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 $to = 'commercial@rancesales.com';
 
+// Limites : une demande toutes les 30 secondes par adresse IP,
+// et au maximum 20 demandes par heure pour l'ensemble du site.
+const MAX_PAR_HEURE = 20;
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: /contact/');
     exit;
@@ -41,6 +45,38 @@ if ($name === '' || $email === false || $country === '') {
     exit;
 }
 
+// Verrou par IP posé AVANT l'envoi (empêche les requêtes simultanées).
+$verrou = sys_get_temp_dir() . '/rancesales_contact_' . md5($_SERVER['REMOTE_ADDR'] ?? 'inconnue');
+$f = fopen($verrou, 'c');
+if ($f === false || !flock($f, LOCK_EX | LOCK_NB)) {
+    header('Location: ' . $back . '?erreur=1#devis');
+    exit;
+}
+clearstatcache(true, $verrou);
+if (filesize($verrou) > 0 && (time() - filemtime($verrou)) < 30) {
+    header('Location: ' . $back . '?erreur=1#devis');
+    exit;
+}
+ftruncate($f, 0);
+fwrite($f, '1');
+fflush($f);
+
+// Plafond global par heure.
+$compteur = sys_get_temp_dir() . '/rancesales_contact_global_' . date('YmdH');
+$g = fopen($compteur, 'c+');
+if ($g !== false && flock($g, LOCK_EX)) {
+    $n = (int)stream_get_contents($g);
+    if ($n >= MAX_PAR_HEURE) {
+        @unlink($verrou);
+        header('Location: ' . $back . '?erreur=1#devis');
+        exit;
+    }
+    ftruncate($g, 0);
+    rewind($g);
+    fwrite($g, (string)($n + 1));
+    fflush($g);
+}
+
 $subjectText = 'Demande de devis : ' . ($company !== '' ? $company : $name) . ' (' . $country . ')';
 $subject = '=?UTF-8?B?' . base64_encode($subjectText) . '?=';
 
@@ -64,5 +100,9 @@ $headers = [
 ];
 
 $sent = mail($to, $subject, $body, implode("\r\n", $headers));
+if (!$sent) {
+    // Échec d'envoi : on libère le verrou pour permettre un nouvel essai.
+    @unlink($verrou);
+}
 header('Location: ' . ($sent ? $thanks : $back . '?erreur=1#devis'));
 exit;
