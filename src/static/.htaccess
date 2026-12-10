@@ -16,8 +16,8 @@ RewriteRule ^httpsrancesalescompackaging/?$ /contact/ [L,R=301]
 RewriteRule ^industries/?$ /produits/ [L,R=301]
 
 # Fichiers du dépôt à ne pas servir
-RedirectMatch 404 /\.git
-RedirectMatch 404 ^/(README\.md|LICENSE)$
+RedirectMatch 404 /\.(git|claude)(/|$)
+RedirectMatch 404 ^/(README\.md|LICENSE|CLAUDE\.md)$
 RedirectMatch 404 ^/src/
 
 # Fichiers cachés et sauvegardes inaccessibles
