@@ -491,8 +491,8 @@ def p_legal(l):
 
 PAGES = {"home":p_home,"products":p_products,"about":p_about,"contact":p_contact,"thanks":p_thanks,"legal":p_legal}
 META = {
- "home":{"fr":("Rance Sales | Négoce international de papier industriel et emballage","Papier graphique, papier d'emballage et carton (kraftliner, testliner, couché, GC1…) de papeteries européennes pour les industriels du monde entier. Devis rapide."),
-         "en":("Rance Sales | International Industrial Paper and Packaging Trading","Graphic paper, packaging paper and board (kraftliner, testliner, coated, GC1…) from European paper mills for manufacturers worldwide. Request a quote.")},
+ "home":{"fr":("Négoce de papier industriel et d'emballage | Rance Sales","Papier graphique, papier d'emballage et carton (kraftliner, testliner, couché, GC1…) de papeteries européennes pour les industriels du monde entier. Devis rapide."),
+         "en":("Industrial Paper & Packaging Trading | Rance Sales","Graphic paper, packaging paper and board (kraftliner, testliner, coated, GC1…) from European paper mills for manufacturers worldwide. Request a quote.")},
  "products":{"fr":("Papier graphique, papier d'emballage et carton | Rance Sales","Kraftliner, testliner, kraft, papier couché, offset, LWC, carton GC1, GC2, SBS… plus de 50 qualités de 20 à 1 500 g/m², en bobines et en feuilles."),
          "en":("Graphic Paper, Packaging Paper and Board | Rance Sales","Kraftliner, testliner, kraft, coated, offset, LWC, GC1, GC2 and SBS board… more than 50 grades from 20 to 1,500 g/m², in reels and sheets.")},
  "about":{"fr":("À propos de Rance Sales | Négoce de papier, Rennes","Rance Sales, société française basée à Rennes, fournit des matières premières de haute qualité aux industries de l'emballage et de la papeterie dans le monde entier."),
